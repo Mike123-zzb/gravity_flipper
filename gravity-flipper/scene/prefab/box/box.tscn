@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cx5wkqj0i52b4"]
+
+[ext_resource type="Texture2D" uid="uid://dq1h2823jiw74" path="res://asset/image/tiles_sheet.png" id="1_swxgb"]
+[ext_resource type="Script" uid="uid://dp3sqeppelsj0" path="res://scene/prefab/box/box.gd" id="1_tsw6j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsw6j"]
+size = Vector2(72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsw6j"]
+atlas = ExtResource("1_swxgb")
+region = Rect2(420, 420, 70, 70)
+
+[node name="Box" type="CharacterBody2D"]
+slide_on_ceiling = false
+script = ExtResource("1_tsw6j")
+
+[node name="Area2D" type="Area2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_tsw6j")
+debug_color = Color(0.19770941, 0.5670851, 0.80882484, 0.41960785)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-34, -20, -21, -34, 22, -34, 34, -22, 34, 21, 22, 34, -23, 34, -34, 21)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = SubResource("AtlasTexture_tsw6j")
+
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

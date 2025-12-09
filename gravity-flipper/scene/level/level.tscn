@@ -1,0 +1,94 @@
+[gd_scene load_steps=13 format=4 uid="uid://sssboyxstyvy"]
+
+[ext_resource type="TileSet" uid="uid://bjpmmggi388to" path="res://asset/tileset.tres" id="1_5lpb7"]
+[ext_resource type="Script" uid="uid://xtosfbyaltt1" path="res://scene/level/level.gd" id="1_dcgxc"]
+[ext_resource type="PackedScene" uid="uid://l1bbih8s8k16" path="res://scene/prefab/button/button.tscn" id="2_dcgxc"]
+[ext_resource type="PackedScene" uid="uid://dphrq7h41wiy1" path="res://scene/prefab/player/player.tscn" id="2_hm7p5"]
+[ext_resource type="PackedScene" uid="uid://dylkb60vo66bs" path="res://scene/prefab/moving_platform/moving_platform.tscn" id="3_5lpb7"]
+[ext_resource type="PackedScene" uid="uid://bg2dlsrqwt1sa" path="res://scene/prefab/blocker/blocker.tscn" id="4_s8ale"]
+[ext_resource type="Texture2D" uid="uid://77sgkk1onirf" path="res://asset/image/bg_castle.png" id="7_n6afj"]
+[ext_resource type="PackedScene" uid="uid://dqngy7m7rxb5a" path="res://scene/ui/result_panel/result_panel.tscn" id="8_yrl12"]
+[ext_resource type="PackedScene" uid="uid://b6wxue2hkyrrr" path="res://scene/ui/pause_menu/pause_menu.tscn" id="9_cqsgc"]
+[ext_resource type="PackedScene" uid="uid://du3n31tkv27b8" path="res://scene/prefab/goal/goal.tscn" id="10_cqsgc"]
+
+[sub_resource type="Curve2D" id="Curve2D_cqsgc"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -175, 175, 0, 0, 0, 0, 175, 175)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_gavly"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 140.00003, 350, 0, 0, 0, 0, -209.99997, 350.00003)
+}
+point_count = 2
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_dcgxc")
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -3
+
+[node name="TextureRect" type="TextureRect" parent="BG"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_n6afj")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="ResultPanel" parent="UI" instance=ExtResource("8_yrl12")]
+visible = false
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("9_cqsgc")]
+visible = false
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAKAAgAAQAGAAkAAGD//wgAAgAAAAAAAgAKAAcAAQAGAAkAAGAKAAYAAQAGAAkAAGAKAAUAAQAGAAkAAGAKAAQAAQAGAAkAAGAKAAMAAQAGAAkAAGAKAAIAAQAGAAkAAGAKAAEAAQAGAAkAAGAKAAAAAQAHAAwAAAAJAAAAAQAGAAkAADAIAAAAAQAGAAkAADAHAAAAAQAGAAkAADAGAAAAAQAGAAkAADAFAAAAAQAGAAkAADAEAAAAAQAGAAkAADADAAAAAQAGAAkAADACAAAAAQAGAAkAADABAAAAAQAGAAkAADAAAAAAAgAAAAAAAgD//wAAAQAGAAkAADD+/wAAAQAGAAkAADD9/wAAAQAGAAkAADD8/wAAAQAGAAkAADD7/wAAAQAGAAkAADD6/wAAAQAGAAkAADD5/wAAAQAGAAkAADD4/wAAAQAHAAwAAAD4/wEAAQAGAAkAAFD4/wMAAQAGAAkAAFD4/wIAAQAGAAkAAFD4/wQAAQAGAAkAAFD4/wUAAQAGAAkAAFD4/wcAAQAGAAkAAFD4/wYAAQAGAAkAAFD4/wgAAQAGAAkAAFD4/woAAQAGAAkAAFD4/wkAAQAGAAkAAFD4/wsAAQAHAAwAAAD5/wsAAQAGAAkAAAD6/wsAAQAGAAkAAAD7/wsAAQAGAAkAAAD8/wsAAQAGAAkAAAD9/wsAAQAGAAkAAAD+/wsAAQAGAAkAAAD//wsAAQAGAAkAAAAAAAsAAQAGAAkAAAABAAsAAQAGAAkAAAACAAsAAQAGAAkAAAADAAsAAQAGAAkAAAAEAAsAAQAGAAkAAAAFAAsAAQAGAAkAAAAGAAsAAQAGAAkAAAAHAAsAAQAGAAkAAAAIAAsAAQAGAAkAAAAJAAsAAQAGAAkAAAAKAAsAAQAHAAwAAAAKAAoAAQAGAAkAAGAKAAkAAQAGAAkAAGD7/wIAAQAGAAoAAAD7/wMAAQAGAAoAAGD8/wQAAQAGAAoAAAD//wIAAQAGAAoAAAD//wMAAQAIAAAAAAD+/wMAAQAGAAoAAAD8/wcAAgAAAAAAAgD8/wgAAQAGAAoAAAD8/wkAAQAIAAAAAAD6/wYAAQAGAAoAAAD7/wcAAQAGAAoAAAD//wkAAQAGAAoAAAD+/wkAAQAGAAoAAAD9/wkAAQAGAAoAAAD6/wUAAgAAAAAAAwACAAEAAQAGAAoAAFACAAIAAQAGAAoAAFACAAMAAgAAAAAAAgADAAMAAQAGAAoAAAAJAAgAAQAGAAoAAAAIAAgAAQAGAAoAAAAHAAgAAgAAAAAAAgAGAAgAAQAIAAAAAAAGAAkAAQAIAAAAAAAJAAQAAQAGAAoAAAAIAAUAAgAAAAAAAgAFAAgAAQAGAAoAAAAEAAgAAQAGAAoAAAADAAgAAQAIAAAAAAADAAcAAQAGAAoAAAAHAAQAAgAAAAAAAwAFAAQAAQAGAAoAAGAFAAYAAQAGAAoAAGAGAAMAAQAGAAoAAAAHAAUAAQAGAAoAAFAFAAUAAQAGAAoAAGD//wYAAgAAAAAAAgD//wcAAgAAAAAAAgD//wUAAgAAAAAAAgD5/wkAAgAAAAAAAgD8/woAAgAAAAAAAgACAAgAAQAGAAoAAAAHAAYAAQAGAAoAAFD6/wIAAQAGAAoAAAD7/wgAAQAGAAoAAGD7/wkAAQAGAAoAAGD6/wcAAQAGAAoAAGAFAAkAAQAGAAoAAGAHAAkAAQAGAAoAAFAJAAMAAQAIAAcAAAAJAAIAAQAIAAYAAAA=")
+tile_set = ExtResource("1_5lpb7")
+
+[node name="Goal" parent="." instance=ExtResource("10_cqsgc")]
+position = Vector2(-455, 735)
+
+[node name="Blocker" parent="." instance=ExtResource("4_s8ale")]
+position = Vector2(-455, 455)
+
+[node name="Blocker2" parent="." instance=ExtResource("4_s8ale")]
+position = Vector2(-105, 105)
+
+[node name="Button" parent="." node_paths=PackedStringArray("linked_object") instance=ExtResource("2_dcgxc")]
+position = Vector2(-175, 595)
+linked_object = NodePath("../Blocker")
+
+[node name="Button2" parent="." node_paths=PackedStringArray("linked_object") instance=ExtResource("2_dcgxc")]
+position = Vector2(455, 525)
+linked_object = NodePath("../Blocker2")
+
+[node name="MovingPlatform" parent="." instance=ExtResource("3_5lpb7")]
+position = Vector2(280, 560)
+curve = SubResource("Curve2D_cqsgc")
+
+[node name="MovingPlatform2" parent="." instance=ExtResource("3_5lpb7")]
+position = Vector2(385, 385)
+rotation = 1.5707964
+curve = SubResource("Curve2D_gavly")
+
+[node name="Player" parent="." instance=ExtResource("2_hm7p5")]
+position = Vector2(665, 245)
+
+[connection signal="body_entered" from="TileMapLayer2/Trap" to="TileMapLayer2/Trap" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103202" to="TileMapLayer2/@Area2D@103202" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103203" to="TileMapLayer2/@Area2D@103203" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103204" to="TileMapLayer2/@Area2D@103204" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103205" to="TileMapLayer2/@Area2D@103205" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103206" to="TileMapLayer2/@Area2D@103206" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103208" to="TileMapLayer2/@Area2D@103208" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103209" to="TileMapLayer2/@Area2D@103209" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103210" to="TileMapLayer2/@Area2D@103210" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103211" to="TileMapLayer2/@Area2D@103211" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@103212" to="TileMapLayer2/@Area2D@103212" method="_on_body_entered"]

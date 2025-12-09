@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://nanaphj6hjk3"]
+
+[ext_resource type="Texture2D" uid="uid://di83wv0n660mc" path="res://asset/image/spritesheet-tiles-default.png" id="1_2lo16"]
+[ext_resource type="Script" uid="uid://b28o2ue213kc5" path="res://scene/prefab/trap/trap.gd" id="1_cj2pa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yl4xc"]
+size = Vector2(68, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qp8db"]
+size = Vector2(65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cj2pa"]
+atlas = ExtResource("1_2lo16")
+region = Rect2(1024, 961, 65, 63)
+
+[node name="Trap" type="Area2D"]
+monitorable = false
+script = ExtResource("1_cj2pa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yl4xc")
+debug_color = Color(0.7586426, 0.4504013, 0.15282261, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_qp8db")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.0769231, 1.1111112)
+texture = SubResource("AtlasTexture_cj2pa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,77 @@
+[gd_scene load_steps=16 format=3 uid="uid://dphrq7h41wiy1"]
+
+[ext_resource type="Script" uid="uid://bgnxvd0qax02d" path="res://scene/prefab/player/player.gd" id="1_t7m0s"]
+[ext_resource type="Texture2D" uid="uid://dxbcmgx8clfxv" path="res://asset/image/player/alienBeige_swim1.png" id="2_obo61"]
+[ext_resource type="Texture2D" uid="uid://y4han0kkonnr" path="res://asset/image/player/alienBeige_swim2.png" id="3_dabvv"]
+[ext_resource type="Script" uid="uid://dehx3k74l1lj1" path="res://script/state_machine/sm_state.gd" id="3_wff0j"]
+[ext_resource type="Resource" uid="uid://2qee463vbrei" path="res://scene/prefab/player/state/flipping.tres" id="4_5vgnh"]
+[ext_resource type="Texture2D" uid="uid://bfos0l8a2firo" path="res://asset/image/player/alienBeige_stand.png" id="4_81nen"]
+[ext_resource type="Texture2D" uid="uid://f4p3bc71rnpg" path="res://asset/image/player/alienBeige.png" id="5_1t5lv"]
+[ext_resource type="Resource" uid="uid://dctwi7djvoiwu" path="res://scene/prefab/player/state/floating.tres" id="5_j6eq5"]
+[ext_resource type="Texture2D" uid="uid://cbmk7g8e1mkxg" path="res://asset/image/player/alienBeige_walk1.png" id="6_qa66j"]
+[ext_resource type="Resource" uid="uid://wknxq1qjvir3" path="res://scene/prefab/player/state/idle.tres" id="6_shi03"]
+[ext_resource type="Resource" uid="uid://bwhmhwkdefgu8" path="res://scene/prefab/player/state/move.tres" id="7_mhtvk"]
+[ext_resource type="Texture2D" uid="uid://b0r6wl2bxhwl6" path="res://asset/image/player/alienBeige_walk2.png" id="7_py7ry"]
+[ext_resource type="Script" uid="uid://dsqjdxitiqtq6" path="res://scene/prefab/player/player_sm.gd" id="8_obo61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3aiu"]
+size = Vector2(64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5vgnh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_obo61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dabvv")
+}],
+"loop": true,
+"name": &"floating",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_81nen")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1t5lv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_qa66j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_py7ry")
+}],
+"loop": true,
+"name": &"move",
+"speed": 3.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_t7m0s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_p3aiu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(1, 0.7173913)
+sprite_frames = SubResource("SpriteFrames_5vgnh")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.6440932
+
+[node name="FSM" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("8_obo61")
+states = Array[ExtResource("3_wff0j")]([ExtResource("4_5vgnh"), ExtResource("5_j6eq5"), ExtResource("6_shi03"), ExtResource("7_mhtvk")])
+start_state = ExtResource("6_shi03")
+metadata/_custom_type_script = "uid://8dymfm6asc8p"
+
+[node name="Camera2D" type="Camera2D" parent="."]

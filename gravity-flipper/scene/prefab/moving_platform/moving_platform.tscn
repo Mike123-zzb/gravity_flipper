@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dylkb60vo66bs"]
+
+[ext_resource type="Script" uid="uid://c0dcv4i6i425j" path="res://scene/prefab/moving_platform/moving_platform.gd" id="1_a4uby"]
+[ext_resource type="Texture2D" uid="uid://dcwiiyf537pkb" path="res://asset/image/grassBlock.png" id="1_ndh08"]
+
+[sub_resource type="Curve2D" id="Curve2D_a4uby"]
+resource_local_to_scene = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwa56"]
+resource_local_to_scene = true
+size = Vector2(214, 70)
+
+[node name="MovingPlatform" type="Path2D"]
+curve = SubResource("Curve2D_a4uby")
+script = ExtResource("1_a4uby")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+unique_name_in_owner = true
+rotates = false
+loop = false
+
+[node name="MoveingPlatform" type="AnimatableBody2D" parent="PathFollow2D"]
+unique_name_in_owner = true
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/MoveingPlatform"]
+shape = SubResource("RectangleShape2D_lwa56")
+
+[node name="Sprite2D" type="Sprite2D" parent="PathFollow2D/MoveingPlatform"]
+texture_repeat = 2
+scale = Vector2(3, 1)
+texture = ExtResource("1_ndh08")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dctwi7djvoiwu"]
+
+[ext_resource type="Script" uid="uid://lw3ibx4fsesp" path="res://script/player_state/floating.gd" id="1_fduly"]
+
+[resource]
+script = ExtResource("1_fduly")
+id = &"floating"
+transition_expressions = Dictionary[StringName, String]({
+&"idle": "player.is_on_floor()"
+})

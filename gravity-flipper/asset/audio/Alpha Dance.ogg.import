@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bi851tkxabl60"
+path="res://.godot/imported/Alpha Dance.ogg-6d7744ae5ccfd22aa4ac5dd07666907a.oggvorbisstr"
+
+[deps]
+
+source_file="res://asset/audio/Alpha Dance.ogg"
+dest_files=["res://.godot/imported/Alpha Dance.ogg-6d7744ae5ccfd22aa4ac5dd07666907a.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
